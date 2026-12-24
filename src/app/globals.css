@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: oklch(87.1% 0.15 154.449);
+  --color-brand-hover: oklch(82% 0.16 153);
+  --color-brand-soft: oklch(95% 0.045 155);
+  --color-surface: oklch(98.5% 0.006 155);
+  --color-ink: oklch(19% 0 0);
+  --color-muted: oklch(45% 0 0);
+  --color-success: oklch(46% 0.13 150);
+  --color-danger: oklch(52% 0.2 27);
+}
+
+body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(40rem 30rem at 100% 0%, oklch(87.1% 0.15 154.449 / 0.28), transparent),
+    radial-gradient(35rem 25rem at 0% 100%, oklch(87.1% 0.15 154.449 / 0.18), transparent),
+    var(--color-surface);
+  background-attachment: fixed;
+}
+
+a, button, input, select, textarea {
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

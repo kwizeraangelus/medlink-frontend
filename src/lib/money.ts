@@ -1,0 +1,1 @@
+export const rwf = (value: string | number) => `${Number(value).toLocaleString('en-US')} RWF`;
