@@ -18,6 +18,8 @@ body {
     radial-gradient(35rem 25rem at 0% 100%, oklch(87.1% 0.15 154.449 / 0.18), transparent),
     var(--color-surface);
   background-attachment: fixed;
+
+  font-family: 'Lexend Variable', system-ui, sans-serif;
 }
 
 a, button, input, select, textarea {

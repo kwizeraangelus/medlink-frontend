@@ -5,6 +5,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { CountBox } from '@/components/ui/CountBox';
 import { Table, type Column } from '@/components/ui/Table';
 import { PageTitle, StatusText } from '@/components/ui/Text';
+import { ProfileGate } from '@/components/ProfileGate';
 import { api } from '@/lib/api';
 import { rwf } from '@/lib/money';
 
@@ -55,7 +56,9 @@ function Bills() {
 export default function Page() {
   return (
     <AppShell role="patient">
-      <Bills />
-    </AppShell>
+  <ProfileGate>
+    <Bills />
+  </ProfileGate>
+</AppShell>
   );
 }

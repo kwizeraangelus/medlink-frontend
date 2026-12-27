@@ -11,7 +11,7 @@ import { TextField } from '@/components/ui/Field';
 import { api, homeFor, User } from '@/lib/api';
 
 const schema = z.object({
-  email: z.email('Enter a valid email'),
+  identifier: z.string().min(1, 'Enter your email or phone number'),
   password: z.string().min(1, 'Enter your password'),
 });
 type Values = z.infer<typeof schema>;
@@ -65,8 +65,8 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
             <h1 className="text-3xl font-semibold">Sign in</h1>
             <p className="text-muted">Use the account your facility gave you.</p>
-            <TextField label="Email" type="email" autoComplete="username"
-              error={errors.email?.message} {...register('email')} />
+            <TextField label="Email or phone number" autoComplete="username"
+              error={errors.identifier?.message} {...register('identifier')} />
             <TextField label="Password" type={show ? 'text' : 'password'} autoComplete="current-password"
               error={errors.password?.message} {...register('password')} />
             <label className="flex items-center gap-2 text-sm">
@@ -75,7 +75,10 @@ export default function LoginPage() {
             </label>
             {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-danger">{error}</p>}
             <Button type="submit" loading={isSubmitting} className="w-full">Sign in</Button>
+            <a href="/activate" className="block text-center underline">First time? Create your account</a>
+            
           </form>
+          
         </Card>
       </section>
     </main>
