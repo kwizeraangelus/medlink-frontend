@@ -100,7 +100,7 @@ export function ActivityModal({ visitId, name, onClose }: Omit<Props, 'onSaved'>
     <Modal open wide title={`Nursing record: ${name}`} onClose={onClose}>
       <form onSubmit={submit} className="mb-4 space-y-3">
         <SelectField label="Activity" value={type} onChange={(e) => setType(e.target.value)}
-          options={opts('OBSERVATION', 'MEDICATION', 'PROCEDURE', 'FOLLOW_UP', 'OTHER')} />
+         options={opts('OBSERVATION', 'MEDICATION', 'PROCEDURE', 'PREPARATION', 'ASSISTANCE', 'EDUCATION', 'FOLLOW_UP', 'OTHER')} />
         {type === 'MEDICATION' && (
           <div className="grid gap-3 sm:grid-cols-2">
             <TextField label="Dose given" name="doseGiven" required />
